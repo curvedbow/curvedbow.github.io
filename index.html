@@ -39,6 +39,8 @@
     text-shadow:0 2px 3px rgba(0,0,0,0.8);
   }
   header.site p { color:#cbb891; margin-top:6px; font-size:14px; }
+  .counter { margin-top:14px; display:flex; justify-content:center; }
+  .counter img { border-radius:4px; opacity:0.95; }
   .controls {
     display:flex; flex-wrap:wrap; gap:10px; align-items:center;
     background:rgba(30,19,10,0.85);
@@ -69,15 +71,17 @@
   }
   .tabs { display:flex; gap:6px; }
   .tabbtn {
-    border:none; border-radius:9px; padding:9px 14px; font-size:14px; font-weight:600;
-    cursor:pointer; background:#5a3c1e; color:#e8d9b8;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,0.12), 0 2px 5px rgba(0,0,0,0.4);
-    transition:filter 0.15s;
+    padding:9px 16px;
+    border-radius:9px;
+    border:1px solid #120c06;
+    background:#f5ecd8;
+    color:#1a140c;
+    font-size:14px;
+    font-weight:600;
   }
-  .tabbtn:hover { filter:brightness(1.12); }
   .tabbtn.active {
-    background:#f5ecd8; color:#1a140c;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,0.6), 0 2px 5px rgba(0,0,0,0.4);
+    background:linear-gradient(180deg, #6d4a26, #4a3013);
+    color:#f7ecd2;
   }
   .cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:18px; }
   .card {
@@ -144,18 +148,21 @@
   <header class="site">
     <h1>Ретро-игры 2000-х и 2010-х</h1>
     <p>Каталог классики: как скачать, запустить и не сломать себе нервную систему</p>
+    <div class="counter">
+      <img src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fcurvedbow.github.io&label=%D0%9F%D0%BE%D1%81%D0%B5%D1%82%D0%B8%D1%82%D0%B5%D0%BB%D0%B8&icon=eye&color=%236D4A26&style=flat" alt="Посетители">
+    </div>
   </header>
 
   <div class="controls">
     <input type="text" id="q" placeholder="Поиск по названию...">
-    <select id="genre">
-      <option value="">Все жанры</option>
-    </select>
     <div class="tabs">
       <button class="tabbtn active" data-plat="">Все</button>
       <button class="tabbtn" data-plat="ПК">ПК</button>
       <button class="tabbtn" data-plat="Мобильные">Мобильные</button>
     </div>
+    <select id="genre">
+      <option value="">Все жанры</option>
+    </select>
   </div>
 
   <div class="cards" id="list"></div>
@@ -167,12 +174,12 @@
 <script>
 // ============================================================
 //  СПИСОК ИГР. Добавляй свои игры сюда.
-//  plat — платформа: "ПК" или "Мобильные" (от неё зависит раздел)
 //  img  — картинка из игры (адрес фото, лучше https://...)
 //  go   — ссылка «Перейти»: впиши адрес между кавычками.
 //         Если пусто "" — кнопка будет серой и не нажмётся.
 //  free — ссылка «Получить бесплатно». Если пусто "" —
 //         кнопка вообще не показывается.
+//  plat — раздел: "ПК" или "Мобильные"
 //  Пример: go: "https://store.steampowered.com/app/41700/"
 // ============================================================
 const games = [
@@ -281,18 +288,18 @@ const games = [
     year: 2011,
     genre: "Песочница",
     plat: "Мобильные",
-    img: "https://lh3.googleusercontent.com/VSwHQjcAttxsLE47RuS4PqpC4LT7lCoSjE7Hx5AW_yCxtDvcnsHHvm5CTuL5BPN-uRTP=w512",
-    desc: "Тот самый карманный Minecraft ранних лет: блоки, ночная выживалка и мульплеер по локальной сети. Официальная страница в Google Play.",
-    go: "https://pdalife.to/minecraft-pocket-edition-android-a1552.html",
+    img: "https://play-lh.googleusercontent.com/VSwHQjcAttxsLE47LR9jDmBFspobC5zAKpwAAus1BoxxPq4cIXm1PmHhBROTOzeX5bw",
+    desc: "Бесконечный мир из блоков прямо в кармане: копай, строй, выживай ночью. Мобильная версия от Mojang.",
+    go: "https://play.google.com/store/apps/details?id=com.mojang.minecraftpe",
     free: ""
   },
   {
-    title: "Terraria (мобильная)",
+    title: "Terraria",
     year: 2011,
     genre: "Песочница",
     plat: "Мобильные",
     img: "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/header.jpg",
-    desc: "2D-мир с копанием, боссами и крафтом — в кармане. Мобильная версия от Re-Logic с полностью переделанным управлением под сенсор.",
+    desc: "Полная Terraria на смартфоне — весь мир от края до края в кармане. Мобильная версия от Re-Logic с полностью переделанным управлением под сенсор.",
     go: "https://pdalife.to/terraria-android-a5914.html",
     free: ""
   },
