@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ретро-игры 2000-х и 2010-х</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'Segoe UI', Arial, sans-serif;
+    color:#1a140c;
+    min-height:100vh;
+    background-color:#2a1a0f;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.14' numOctaves='5' seed='7'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.14  0 0 0 0 0.08  0 0 0 0 0.04  0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23g)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' seed='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.08'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.28) 0px, rgba(0,0,0,0.28) 2px, rgba(255,255,255,0.03) 3px, rgba(0,0,0,0.0) 8px, rgba(0,0,0,0.10) 40px, rgba(0,0,0,0.0) 70px),
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.45) 0px, rgba(0,0,0,0.45) 3px, rgba(60,36,20,0.5) 4px, rgba(0,0,0,0.0) 26px, rgba(0,0,0,0.0) 138px),
+      linear-gradient(180deg, #42290f 0%, #33200e 45%, #26170a 100%);
+    background-attachment: fixed;
+  }
+  .wrap { max-width:980px; margin:0 auto; padding:18px 14px 60px; }
+  header.site {
+    background:linear-gradient(180deg, rgba(58,36,20,0.92), rgba(40,24,12,0.94));
+    border:1px solid #141311;
+    border-radius:14px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08);
+    padding:22px 20px;
+    margin-bottom:18px;
+    text-align:center;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.14' numOctaves='5' seed='11'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.10  0 0 0 0 0.06  0 0 0 0 0.03  0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='400' height='200' filter='url(%23g)'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, #4a2f16, #2e1c0c);
+  }
+  header.site h1 {
+    color:#f2e6c9;
+    font-size:30px;
+    letter-spacing:1px;
+    text-shadow:0 2px 3px rgba(0,0,0,0.8);
+  }
+  header.site p { color:#cbb891; margin-top:6px; font-size:14px; }
+  .controls {
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    background:rgba(30,19,10,0.85);
+    border:1px solid #171008;
+    border-radius:12px;
+    padding:12px;
+    margin-bottom:18px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.4);
+  }
+  .controls input[type=text] {
+    flex:1 1 220px;
+    padding:10px 14px;
+    border-radius:9px;
+    border:1px solid #120c06;
+    background:#f5ecd8;
+    color:#1a140c;
+    font-size:15px;
+    outline:none;
+  }
+  .controls input[type=text]:focus { border-color:#7a5a30; box-shadow:0 0 0 2px rgba(122,90,48,0.35); }
+  .controls select {
+    padding:10px 12px;
+    border-radius:9px;
+    border:1px solid #120c06;
+    background:#f5ecd8;
+    color:#1a140c;
+    font-size:14px;
+  }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:18px; }
+  .card {
+    border-radius:14px;
+    overflow:hidden;
+    background:#f3ead7;
+    box-shadow:0 8px 20px rgba(0,0,0,0.55);
+    border:1px solid #16100a;
+    display:flex; flex-direction:column;
+  }
+  .cardimg {
+    height:158px;
+    background-size:cover;
+    background-position:center;
+    background-color:#3a2514;
+    position:relative;
+    border-bottom:2px solid #171008;
+  }
+  .cardimg::after {
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(0,0,0,0.0) 40%, rgba(0,0,0,0.55) 100%);
+  }
+  .cardtitle {
+    position:absolute; left:12px; right:12px; bottom:8px; z-index:2;
+    color:#fff;
+    font-weight:700;
+    font-size:19px;
+    text-shadow:0 2px 4px rgba(0,0,0,0.9), 0 0 2px rgba(0,0,0,0.9);
+    line-height:1.2;
+  }
+  .cardbody { padding:12px 14px 14px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .meta { font-size:13px; color:#4a3c28; }
+  .desc { font-size:14px; color:#1a140c; line-height:1.45; flex:1; }
+  .btnrow { display:flex; gap:8px; margin-top:4px; }
+  button {
+    border:none; border-radius:9px; padding:10px 14px; font-size:14px; font-weight:600;
+    cursor:pointer; transition:transform 0.06s, filter 0.15s;
+  }
+  button:active { transform:translateY(1px); }
+  .btn-go {
+    flex:1;
+    background:linear-gradient(180deg, #6d4a26, #4a3013);
+    color:#f7ecd2;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.15), 0 2px 5px rgba(0,0,0,0.4);
+  }
+  .btn-go:not(:disabled):hover { filter:brightness(1.12); }
+  .btn-go:disabled {
+    background:#cfc4ab; color:#8a8070; cursor:not-allowed; box-shadow:none;
+  }
+  .btn-free {
+    flex:1;
+    background:linear-gradient(180deg, #3f7d3a, #2b5c28);
+    color:#f2fbe9;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.2), 0 2px 5px rgba(0,0,0,0.4);
+  }
+  .btn-free:hover { filter:brightness(1.12); }
+  .empty { color:#e8d9b8; text-align:center; padding:30px; font-size:16px; }
+  footer { text-align:center; color:#a68d66; font-size:12px; margin-top:34px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1>Ретро-игры 2000-х и 2010-х</h1>
+    <p>Каталог классики: как скачать, запустить и не сломать себе нервную систему</p>
+  </header>
+
+  <div class="controls">
+    <input type="text" id="q" placeholder="Поиск по названию...">
+    <select id="genre">
+      <option value="">Все жанры</option>
+    </select>
+  </div>
+
+  <div class="cards" id="list"></div>
+  <div class="empty" id="empty" style="display:none">Ничего не нашлось. Попробуй другой запрос.</div>
+
+  <footer>Курво-каталог. Игры перечислены для сведения; ссылки ведут на официальные страницы.</footer>
+</div>
+
+<script>
+// ============================================================
+//  СПИСОК ИГР. Добавляй свои игры сюда.
+//  img  — картинка из игры (адрес фото, лучше https://...)
+//  go   — ссылка «Перейти»: впиши адрес между кавычками.
+//         Если пусто "" — кнопка будет серой и не нажмётся.
+//  free — ссылка «Получить бесплатно». Если пусто "" —
+//         кнопка вообще не показывается.
+//  Пример: go: "https://store.steampowered.com/app/41700/"
+// ============================================================
+const games = [
+  {
+    title: "S.T.A.L.K.E.R.: Зов Припяти",
+    year: 2009,
+    genre: "Шутер",
+    img: "https://cdn.cloudflare.steamstatic.com/steam/apps/41700/header.jpg",
+    desc: "Третья часть легендарной серии. Работает на Windows 10/11 почти из коробки; если дисковая версия ругается на StarForce — поможет переустановка свежих драйверов и патч 1.6.02.",
+    go: "https://store.steampowered.com/app/41700/",
+    free: ""
+  },
+  {
+    title: "Grand Theft Auto: Vice City",
+    year: 2002,
+    genre: "Экшен",
+    img: "https://cdn.cloudflare.steamstatic.com/steam/apps/12110/header.jpg",
+    desc: "Неоновые 80-е, радиостанции и Rolls на пляже. Оригинал снят с продажи, поэтому ссылка не заполнена — но игра живёт в сборнике The Trilogy.",
+    go: "",
+    free: ""
+  },
+  {
+    title: "Grand Theft Auto: San Andreas",
+    year: 2004,
+    genre: "Экшен",
+    img: "https://cdn.cloudflare.steamstatic.com/steam/apps/12170/header.jpg",
+    desc: "Самая большая часть старой тройки: три города, велосипед, CJ и снова здорово. Тоже снята с продажи — ссылка пустая.",
+    go: "",
+    free: ""
+  },
+  {
+    title: "Half-Life 2",
+    year: 2004,
+    genre: "Шутер",
+    img: "https://cdn.cloudflare.steamstatic.com/steam/apps/220/header.jpg",
+    desc: "Революция физики и повествования. Сейчас продаётся в сборнике Half-Life 2: 20th Anniversary Edition, запускается на всём подряд.",
+    go: "https://store.steampowered.com/app/220/",
+    free: ""
+  },
+  {
+    title: "The Elder Scrolls V: Skyrim",
+    year: 2011,
+    genre: "RPG",
+    img: "https://cdn.cloudflare.steamstatic.com/steam/apps/72850/header.jpg",
+    desc: "Драконы, кричащие на языке драконов, и 300 часов побочек. Anniversary Edition включает оригинал и все дополнения.",
+    go: "https://store.steampowered.com/app/72850/",
+    free: ""
+  },
+  {
+    title: "Left 4 Dead 2",
+    year: 2009,
+    genre: "Шутер",
+    img: "https://cdn.cloudflare.steamstatic.com/steam/apps/550/header.jpg",
+    desc: "Кооперативный зомби-экшен от Valve. Серверы живы до сих пор, играть вчетвером можно хоть сегодня.",
+    go: "https://store.steampowered.com/app/550/",
+    free: ""
+  },
+  {
+    title: "Portal",
+    year: 2007,
+    genre: "Головоломка",
+    img: "https://cdn.cloudflare.steamstatic.com/steam/apps/400/header.jpg",
+    desc: "Портальная пушка, ГЛаДОС и печеньки, которых не будет. Идёт пару часов, обязательно к прохождению.",
+    go: "https://store.steampowered.com/app/400/",
+    free: ""
+  },
+  {
+    title: "Worms Armageddon",
+    year: 1999,
+    genre: "Аркада",
+    img: "https://cdn.cloudflare.steamstatic.com/steam/apps/217200/header.jpg",
+    desc: "Черви с базуками и святой гранатой. Официальные сетевые серверы поддерживаются до сих пор — редкая живучесть для старушки.",
+    go: "https://store.steampowered.com/app/217200/",
+    free: ""
+  },
+  {
+    title: "Stronghold Crusader HD",
+    year: 2002,
+    genre: "Стратегия",
+    img: "https://cdn.cloudflare.steamstatic.com/steam/apps/40970/header.jpg",
+    desc: "Замки, крестоносцы и Саладин. HD-переиздание нормализует картинку под современные экраны.",
+    go: "https://store.steampowered.com/app/40970/",
+    free: ""
+  },
+  {
+    title: "Heroes of Might & Magic III HD",
+    year: 2015,
+    genre: "Стратегия",
+    img: "https://cdn.cloudflare.steamstatic.com/steam/apps/297000/header.jpg",
+    desc: "Тот самый третий «Герои» в HD. Замок, оплот, некрополис — кем начнёшь, тем и выиграешь.",
+    go: "https://store.steampowered.com/app/297000/",
+    free: ""
+  }
+];
+
+const list = document.getElementById("list");
+const empty = document.getElementById("empty");
+const q = document.getElementById("q");
+const genreSel = document.getElementById("genre");
+
+// заполняем фильтр жанров
+const genres = [...new Set(games.map(g => g.genre))].sort();
+genres.forEach(g => {
+  const o = document.createElement("option");
+  o.value = g; o.textContent = g;
+  genreSel.appendChild(o);
+});
+
+function render() {
+  const query = q.value.trim().toLowerCase();
+  const gen = genreSel.value;
+  list.innerHTML = "";
+  const shown = games.filter(g =>
+    (!query || g.title.toLowerCase().includes(query) || g.desc.toLowerCase().includes(query)) &&
+    (!gen || g.genre === gen)
+  );
+  if (!shown.length) { empty.style.display = "block"; return; }
+  empty.style.display = "none";
+
+  shown.forEach(g => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const img = document.createElement("div");
+    img.className = "cardimg";
+    img.style.backgroundImage = "url('" + g.img + "')";
+    const t = document.createElement("div");
+    t.className = "cardtitle";
+    t.textContent = g.title;
+    img.appendChild(t);
+
+    const body = document.createElement("div");
+    body.className = "cardbody";
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = g.year + " · " + g.genre;
+
+    const desc = document.createElement("div");
+    desc.className = "desc";
+    desc.textContent = g.desc;
+
+    const row = document.createElement("div");
+    row.className = "btnrow";
+
+    const go = document.createElement("button");
+    go.className = "btn-go";
+    go.textContent = "Перейти";
+    if (g.go && g.go.indexOf("http") === 0) {
+      go.disabled = false;
+      go.onclick = () => window.open(g.go, "_blank");
+    } else {
+      go.disabled = true;
+      go.title = "Ссылка ещё не добавлена";
+    }
+
+    row.appendChild(go);
+    if (g.free && g.free.indexOf("http") === 0) {
+      const fr = document.createElement("button");
+      fr.className = "btn-free";
+      fr.textContent = "Получить бесплатно";
+      fr.onclick = () => window.open(g.free, "_blank");
+      row.appendChild(fr);
+    }
+
+    body.appendChild(meta);
+    body.appendChild(desc);
+    body.appendChild(row);
+    card.appendChild(img);
+    card.appendChild(body);
+    list.appendChild(card);
+  });
+}
+
+q.addEventListener("input", render);
+genreSel.addEventListener("change", render);
+render();
+</script>
+</body>
+</html>
