@@ -67,6 +67,18 @@
     color:#1a140c;
     font-size:14px;
   }
+  .tabs { display:flex; gap:6px; }
+  .tabbtn {
+    border:none; border-radius:9px; padding:9px 14px; font-size:14px; font-weight:600;
+    cursor:pointer; background:#5a3c1e; color:#e8d9b8;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.12), 0 2px 5px rgba(0,0,0,0.4);
+    transition:filter 0.15s;
+  }
+  .tabbtn:hover { filter:brightness(1.12); }
+  .tabbtn.active {
+    background:#f5ecd8; color:#1a140c;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.6), 0 2px 5px rgba(0,0,0,0.4);
+  }
   .cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:18px; }
   .card {
     border-radius:14px;
@@ -139,6 +151,11 @@
     <select id="genre">
       <option value="">Все жанры</option>
     </select>
+    <div class="tabs">
+      <button class="tabbtn active" data-plat="">Все</button>
+      <button class="tabbtn" data-plat="ПК">ПК</button>
+      <button class="tabbtn" data-plat="Мобильные">Мобильные</button>
+    </div>
   </div>
 
   <div class="cards" id="list"></div>
@@ -150,6 +167,7 @@
 <script>
 // ============================================================
 //  СПИСОК ИГР. Добавляй свои игры сюда.
+//  plat — платформа: "ПК" или "Мобильные" (от неё зависит раздел)
 //  img  — картинка из игры (адрес фото, лучше https://...)
 //  go   — ссылка «Перейти»: впиши адрес между кавычками.
 //         Если пусто "" — кнопка будет серой и не нажмётся.
@@ -162,6 +180,7 @@ const games = [
     title: "S.T.A.L.K.E.R.: Зов Припяти",
     year: 2009,
     genre: "Шутер",
+    plat: "ПК",
     img: "https://cdn.cloudflare.steamstatic.com/steam/apps/41700/header.jpg",
     desc: "Третья часть легендарной серии. Работает на Windows 10/11 почти из коробки; если дисковая версия ругается на StarForce — поможет переустановка свежих драйверов и патч 1.6.02.",
     go: "https://gofrag.ru/eksheny/stalker-call-of-pripyat",
@@ -171,6 +190,7 @@ const games = [
     title: "Grand Theft Auto: Vice City",
     year: 2002,
     genre: "Экшен",
+    plat: "ПК",
     img: "https://cdn.cloudflare.steamstatic.com/steam/apps/12110/header.jpg",
     desc: "Неоновые 80-е, радиостанции и Rolls на пляже. Оригинал снят с продажи, поэтому ссылка не заполнена — но игра живёт в сборнике The Trilogy.",
     go: "https://gofrag.ru/eksheny/gta-vice-city",
@@ -180,6 +200,7 @@ const games = [
     title: "Grand Theft Auto: San Andreas",
     year: 2004,
     genre: "Экшен",
+    plat: "ПК",
     img: "https://cdn.cloudflare.steamstatic.com/steam/apps/12170/header.jpg",
     desc: "Самая большая часть старой тройки: три города, велосипед, CJ и снова здорово. Тоже снята с продажи — ссылка пустая.",
     go: "https://gofrag.ru/eksheny/gta-san-andreas",
@@ -189,6 +210,7 @@ const games = [
     title: "Half-Life 2",
     year: 2004,
     genre: "Шутер",
+    plat: "ПК",
     img: "https://cdn.cloudflare.steamstatic.com/steam/apps/220/header.jpg",
     desc: "Революция физики и повествования. Сейчас продаётся в сборнике Half-Life 2: 20th Anniversary Edition, запускается на всём подряд.",
     go: "https://gofrag.ru/eksheny/half-life-2",
@@ -198,6 +220,7 @@ const games = [
     title: "The Elder Scrolls V: Skyrim",
     year: 2011,
     genre: "RPG",
+    plat: "ПК",
     img: "https://cdn.cloudflare.steamstatic.com/steam/apps/72850/header.jpg",
     desc: "Драконы, кричащие на языке драконов, и 300 часов побочек. Anniversary Edition включает оригинал и все дополнения.",
     go: "https://www.playground.ru/elder_scrolls_5_skyrim/file/the_elder_scrolls_v_skyrim_anniversary_edition_chistaya_versiya_sovmestimaya_s_modami_i_sborkami-1877806",
@@ -207,6 +230,7 @@ const games = [
     title: "Left 4 Dead 2",
     year: 2009,
     genre: "Шутер",
+    plat: "ПК",
     img: "https://cdn.cloudflare.steamstatic.com/steam/apps/550/header.jpg",
     desc: "Кооперативный зомби-экшен от Valve. Серверы живы до сих пор, играть вчетвером можно хоть сегодня.",
     go: "https://byrutgame.org/4455-left-4-dead-2.html",
@@ -216,6 +240,7 @@ const games = [
     title: "Portal",
     year: 2007,
     genre: "Головоломка",
+    plat: "ПК",
     img: "https://cdn.cloudflare.steamstatic.com/steam/apps/400/header.jpg",
     desc: "Портальная пушка, ГЛаДОС и печеньки, которых не будет. Идёт пару часов, обязательно к прохождению.",
     go: "https://gofrag.ru/golovolomki/portal",
@@ -225,6 +250,7 @@ const games = [
     title: "Worms Armageddon",
     year: 1999,
     genre: "Аркада",
+    plat: "ПК",
     img: "https://cdn.cloudflare.steamstatic.com/steam/apps/217200/header.jpg",
     desc: "Черви с базуками и святой гранатой. Официальные сетевые серверы поддерживаются до сих пор — редкая живучесть для старушки.",
     go: "https://byrutgame.org/4938-worms-armageddon.html",
@@ -234,6 +260,7 @@ const games = [
     title: "Stronghold Crusader HD",
     year: 2002,
     genre: "Стратегия",
+    plat: "ПК",
     img: "https://cdn.cloudflare.steamstatic.com/steam/apps/40970/header.jpg",
     desc: "Замки, крестоносцы и Саладин. HD-переиздание нормализует картинку под современные экраны.",
     go: "https://gofrag.ru/strategii/stronghold-crusader-hd",
@@ -243,10 +270,51 @@ const games = [
     title: "Heroes of Might & Magic III HD",
     year: 2015,
     genre: "Стратегия",
+    plat: "ПК",
     img: "https://cdn.cloudflare.steamstatic.com/steam/apps/297000/header.jpg",
     desc: "Тот самый третий «Герои» в HD. Замок, оплот, некрополис — кем начнёшь, тем и выиграешь.",
     go: "",
     free: "https://gofrag.ru/strategii/heroes-of-might-magic-iii-hd-edition"
+  },
+  {
+    title: "Minecraft: Pocket Edition",
+    year: 2011,
+    genre: "Песочница",
+    plat: "Мобильные",
+    img: "https://lh3.googleusercontent.com/VSwHQjcAttxsLE47RuS4PqpC4LT7lCoSjE7Hx5AW_yCxtDvcnsHHvm5CTuL5BPN-uRTP=w512",
+    desc: "Тот самый карманный Minecraft ранних лет: блоки, ночная выживалка и мульплеер по локальной сети. Официальная страница в Google Play.",
+    go: "https://play.google.com/store/apps/details?id=com.mojang.minecraftpe",
+    free: ""
+  },
+  {
+    title: "Terraria (мобильная)",
+    year: 2011,
+    genre: "Песочница",
+    plat: "Мобильные",
+    img: "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/header.jpg",
+    desc: "2D-мир с копанием, боссами и крафтом — в кармане. Мобильная версия от Re-Logic с полностью переделанным управлением под сенсор.",
+    go: "https://play.google.com/store/apps/details?id=com.relogic.terraria",
+    free: ""
+  },
+  {
+    title: "Plants vs. Zombies",
+    year: 2009,
+    genre: "Стратегия",
+    plat: "Мобильные",
+    img: "https://cdn.cloudflare.steamstatic.com/steam/apps/3590/header.jpg",
+    desc: "Горохострелы против орд зомби на газоне. Классика PopCap; мобильная версия доступна отдельно, а ссылка ведёт на страницу оригинала в Steam (GOTY Edition).",
+    go: "https://store.steampowered.com/app/3590/",
+    free: ""
+  },
+  {
+    title: "Angry Birds Classic",
+    year: 2009,
+    genre: "Аркада",
+    plat: "Мобильные",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Angry%20Birds%20gameplay.png?width=600",
+    desc: "Рогатка, птицы и зелёные свиньи — та самая классика Rovio. Оригинал ушёл из Google Play, поэтому ссылка ведёт в RuStore, где игра доступна бесплатно.",
+    go: "https://www.rustore.ru/catalog/app/com.rovio.angrybirds",
+    free: ""
   }
 ];
 
@@ -254,6 +322,7 @@ const list = document.getElementById("list");
 const empty = document.getElementById("empty");
 const q = document.getElementById("q");
 const genreSel = document.getElementById("genre");
+let curPlat = "";
 
 // заполняем фильтр жанров
 const genres = [...new Set(games.map(g => g.genre))].sort();
@@ -263,11 +332,22 @@ genres.forEach(g => {
   genreSel.appendChild(o);
 });
 
+// переключатель разделов
+document.querySelectorAll(".tabbtn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tabbtn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    curPlat = btn.dataset.plat;
+    render();
+  });
+});
+
 function render() {
   const query = q.value.trim().toLowerCase();
   const gen = genreSel.value;
   list.innerHTML = "";
   const shown = games.filter(g =>
+    (!curPlat || g.plat === curPlat) &&
     (!query || g.title.toLowerCase().includes(query) || g.desc.toLowerCase().includes(query)) &&
     (!gen || g.genre === gen)
   );
@@ -291,7 +371,7 @@ function render() {
 
     const meta = document.createElement("div");
     meta.className = "meta";
-    meta.textContent = g.year + " · " + g.genre;
+    meta.textContent = g.year + " · " + g.genre + " · " + g.plat;
 
     const desc = document.createElement("div");
     desc.className = "desc";
